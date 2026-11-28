@@ -266,10 +266,10 @@ namespace
         const auto base = juce::File::getSpecialLocation (juce::File::tempDirectory)
                               .getChildFile ("boothcue-lib-" + juce::String (juce::Random::getSystemRandom().nextInt (1 << 30)));
         const auto book = base.getChildFile ("book"), projects = base.getChildFile ("Bovenburen");
-        const auto papa = book.getChildFile ("songs/papa-is-even-weg"), dagen = book.getChildFile ("songs/dertig-dagen");
+        const auto papa = book.getChildFile ("songs/papa-naar-de-club"), dagen = book.getChildFile ("songs/dertig-dagen");
         papa.createDirectory();
         dagen.createDirectory();
-        papa.getChildFile ("song.json").replaceWithText (R"({"title": "Papa is even weg", "project": "c_opzetjes/papa Project"})");
+        papa.getChildFile ("song.json").replaceWithText (R"({"title": "Papa naar de club", "project": "c_opzetjes/papa Project"})");
         papa.getChildFile ("lyrics.txt").replaceWithText ("[Verse 1]\npapa one\n");
         dagen.getChildFile ("song.json").replaceWithText (R"({"title": "Dertig dagen"})");
         dagen.getChildFile ("lyrics.txt").replaceWithText ("[Verse 1]\ndagen one\n");
@@ -292,7 +292,7 @@ namespace
         EXPECT (SongLibrary::latestSet (base.getChildFile ("numbers")).getFileName() == "papa 3.10.als");
         EXPECT (SongLibrary::latestSet (base.getChildFile ("nothing")) == juce::File());
 
-        EXPECT (SongLibrary::slug ("Papa is even weg!") == "papa-is-even-weg" && SongLibrary::slug ("  30 Dagen ") == "30-dagen");
+        EXPECT (SongLibrary::slug ("Papa naar de club!") == "papa-naar-de-club" && SongLibrary::slug ("  30 Dagen ") == "30-dagen");
 
         // The library on its own (its own settings file).
         {
@@ -300,7 +300,7 @@ namespace
             EXPECT (lib.songs().empty() && lib.recents().empty());
             lib.setSongbookRoot (book);
             const auto songs = lib.songs();
-            EXPECT (songs.size() == 2 && songs[0].title == "Dertig dagen" && songs[1].title == "Papa is even weg");
+            EXPECT (songs.size() == 2 && songs[0].title == "Dertig dagen" && songs[1].title == "Papa naar de club");
             if (songs.size() == 2)
             {
                 EXPECT (songs[1].project == "c_opzetjes/papa Project" && songs[1].folder == papa);
@@ -334,7 +334,7 @@ namespace
             EXPECT (p.getLibrary().songbookRoot() == book && p.getSongTitle().isEmpty());
             p.linkSet (old);
             EXPECT (waitFor (p, State::ok));
-            EXPECT (p.getSongFolder() == papa && p.getSongTitle() == "Papa is even weg");
+            EXPECT (p.getSongFolder() == papa && p.getSongTitle() == "Papa naar de club");
             EXPECT (! p.getSong().blocks().empty() && p.getSong().blocks()[0].lines[0].text == "papa one");
             EXPECT (p.getLinkStatus().file == old);              // the set that was picked, not the newest
             EXPECT (p.getLibrary().projectsRoot() == projects);
@@ -878,9 +878,9 @@ namespace
             DisplaySettings forPhones;
             forPhones.paragraph = true;   // as postLiveScene: each phone picks lines or the paragraph
             const auto json = LiveFeed::sceneJson (buildScene (p.getSong(), t, forPhones), p.getSong(), t,
-                                                   "papa-is-even-weg", "Vocals");
+                                                   "papa-naar-de-club", "Vocals");
             const auto v = juce::JSON::parse (json);
-            EXPECT (v["song"].toString() == "papa-is-even-weg" && v["track"].toString() == "Vocals");
+            EXPECT (v["song"].toString() == "papa-naar-de-club" && v["track"].toString() == "Vocals");
             EXPECT (v["parts"].size() == static_cast<int> (p.getSong().sections().size()) && v["parts"].size() > 0);
             EXPECT (v["parts"][0]["color"].toString().startsWith ("#") && v["parts"][0]["color"].toString().length() == 7);
             EXPECT (static_cast<bool> (v["playing"]) && static_cast<int> (v["bar"]) == 13);

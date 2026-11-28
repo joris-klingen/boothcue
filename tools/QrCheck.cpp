@@ -276,7 +276,7 @@ int main()
     roundTrip (address);
     roundTrip ("http://10.0.0.5:8770/?key=x-_9Zq0");
     roundTrip ("http://studio.local:8770/?key=Wl3n1vXq_yZ8");
-    roundTrip ("Papa is even weg \xe2\x80\x94 caf\xc3\xa9");
+    roundTrip ("Papa naar de club \xe2\x80\x94 caf\xc3\xa9");
     roundTrip (std::string ("\x00\xff\x80\x7f", 4));
     roundTrip ("A");
 

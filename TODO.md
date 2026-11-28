@@ -165,7 +165,7 @@ identity and CI. Namespace `boothcue`. The core (`AlsParser`, `Song`,
    `STATUS.md` (layers, verified, changelog), `installer/install.command`
    (installs the VST3 + app next to it, harmeq style; CI builds no Mac
    package, so a release folder is made on the Mac).
-8. **Real-set check** — started with "papa is even weg 3.3" (10 MB, read +
+8. **Real-set check** — started with "papa naar de club 3.3" (10 MB, read +
    chords in 0.5 s): sections identical to ALSmuse; choruses detected as
    Bbm | Bbm | Ab | Ab | Eb7 | Eb7 | Bbm | Bbm (key Bb minor). It showed: too
    much flicker between same-root variants (fixed: a same-root change costs

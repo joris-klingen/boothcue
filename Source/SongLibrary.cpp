@@ -27,7 +27,7 @@ namespace
 
     juce::String forward (const juce::File& f)   { return f.getFullPathName().replaceCharacter ('\\', '/'); }
 
-    // "papa is even weg Project" -> "papa is even weg"
+    // "papa naar de club Project" -> "papa naar de club"
     juce::String projectName (const juce::File& folder)
     {
         const auto name = folder.getFileName();
@@ -196,7 +196,7 @@ juce::File SongLibrary::setForSong (const LibrarySong& song) const
     return latestSet (project);
 }
 
-// "papa is even weg 3.3 (test)" -> 3.3 as { 3, 3 }; no such number: { -1, -1 }.
+// "papa naar de club 3.3 (test)" -> 3.3 as { 3, 3 }; no such number: { -1, -1 }.
 static std::pair<int, int> versionOf (const juce::String& name)
 {
     std::pair<int, int> found { -1, -1 };

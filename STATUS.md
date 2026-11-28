@@ -22,7 +22,7 @@ with non-trivial commits. The plan and open backlog are in [TODO.md](TODO.md).
 
 - Linux (CI and locally): all six CTests pass; the VST3 passes pluginval at
   strictness 10; the core builds and tests without JUCE's GUI dependencies.
-- Real set "papa is even weg 3.3": sections match ALSmuse; chords in Bb minor
+- Real set "papa naar de club 3.3": sections match ALSmuse; chords in Bb minor
   (choruses Bbm | Ab | Eb7 | Bbm, verses Bbm | Ab | Eb | Bbm); all parts link
   to the lyrics once named.
 - **Not yet verified:** the macOS build, behaviour in Live (state with the

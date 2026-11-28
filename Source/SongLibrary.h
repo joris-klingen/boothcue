@@ -68,7 +68,7 @@ public:
     std::vector<Recent> recents() const;
     void remember (const juce::File& set, const juce::File& songFolder);
 
-    // "Papa is even weg" -> "papa-is-even-weg", as the songbook names folders.
+    // "Papa naar de club" -> "papa-naar-de-club", as the songbook names folders.
     static juce::String slug (const juce::String&);
 
 private:
